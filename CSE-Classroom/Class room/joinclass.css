@@ -1,0 +1,14 @@
+
+   SCE Classroom Join Class Page
+   joinclass.css
+================================ */
+
+.join-info{
+    background:var(--primary-light);
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:20px;
+    text-align:center;
+}
+.join-info i{font-size:32px;color:var(--primary);margin-bottom:8px;}
+.join-info p{margin:0;font-size:13px;color:var(--text-light);}

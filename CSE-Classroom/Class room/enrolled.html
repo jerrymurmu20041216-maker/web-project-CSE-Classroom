@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCE Classroom | Enrolled</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <script src="dashboard-auth.js"></script>
+    
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="menuBtn"><i class="ri-menu-line"></i></button>
+            <div class="brand">
+                <svg class="brand-logo" viewBox="0 0 48 48" width="30" height="30">
+                    <path fill="#4CAF50" d="M24 4 4 16v16l20 12 20-12V16z" opacity="0.15"/>
+                    <path fill="#188038" d="M24 6 6 17v14l18 11 18-11V17z"/>
+                    <path fill="#ffffff" d="M24 13l11 6.5v9L24 35l-11-6.5v-9z" opacity="0.9"/>
+                    <text x="24" y="27" font-size="14" text-anchor="middle" fill="#188038" font-family="Google Sans, sans-serif" font-weight="700">C</text>
+                </svg>
+                <span class="brand-name">Classroom</span>
+            </div>
+        </div>
+        <div class="topbar-search">
+            <i class="ri-search-line search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search..." />
+        </div>
+        <div class="topbar-right">
+            <div class="avatar" id="userAvatar">U</div>
+        </div>
+    </header>
+
+    <div class="app-body">
+        <nav class="sidebar" id="sidebar">
+            <a class="side-item" href="home.html"><i class="ri-home-4-line"></i><span>Home</span></a>
+            <a class="side-item active" href="enrolled.html"><i class="ri-book-mark-line"></i><span>Enrolled</span></a>
+            <a class="side-item" href="active.html"><i class="ri-checkbox-circle-line"></i><span>Active</span></a>
+            <a class="side-item" href="calendar.html"><i class="ri-calendar-line"></i><span>Calendar</span></a>
+            <a class="side-item" href="settings.html"><i class="ri-settings-3-line"></i><span>Settings</span></a>
+            <a class="side-item" href="profile.html"><i class="ri-user-line"></i><span>Profile</span></a>
+        </nav>
+        <main class="main">
+            <h2 style="font-family:'Google Sans',sans-serif;margin-bottom:20px;">Enrolled Classes</h2>
+            <div class="classes-grid" id="enrolledGrid"></div>
+            <div class="empty-state" id="emptyState">
+                <i class="ri-book-mark-line" style="font-size:64px;color:var(--ink-soft);margin-bottom:16px;"></i>
+                <h2>No Enrolled Classes</h2>
+                <p>Classes you join will appear here.</p>
+                <a href="joinclass.html" class="btn-filled" style="margin-top:16px;"><i class="ri-login-box-line"></i> Join a Class</a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let user = JSON.parse(localStorage.getItem("currentUser"));
+        let allClasses = JSON.parse(localStorage.getItem('classes')) || [];
+        let enrolledGrid = document.getElementById('enrolledGrid');
+        let emptyState = document.getElementById('emptyState');
+        
+        let enrolled = allClasses.filter(c => c.students.includes(user.name));
+        
+        if(enrolled.length === 0){
+            emptyState.style.display = 'flex';
+            enrolledGrid.style.display = 'none';
+        } else {
+            emptyState.style.display = 'none';
+            enrolledGrid.style.display = 'grid';
+            enrolled.forEach(cls => {
+                let card = document.createElement('div');
+                card.className = 'class-card';
+                card.innerHTML = `
+                    <div class="card-banner" style="background:linear-gradient(135deg, ${cls.color[0]}, ${cls.color[1]})">
+                        <span class="card-title">${cls.name}</span>
+                        <span class="card-section">${cls.section || ''}</span>
+                        <div class="card-avatar">${cls.teacher.charAt(0)}</div>
+                    </div>
+                    <div class="card-body">${cls.teacher}</div>
+                `;
+                card.onclick = () => window.location.href = 'course.html?id=' + cls.id;
+                enrolledGrid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>

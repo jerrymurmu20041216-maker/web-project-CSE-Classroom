@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCE Classroom | Join Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="joinclass.css">
+</head>
+<body>
+    <div class="bg-circle bg1"></div>
+    <div class="bg-circle bg2"></div>
+    <div class="bg-circle bg3"></div>
+
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo">
+                <img src="images/logo.png" alt="SCE Classroom Logo">
+                <h1>SCE Classroom</h1>
+            </div>
+            <h2>Join.<br>Learn.<br>Together.</h2>
+            <p>Enter your class code to join a classroom and start learning with your teacher and classmates.</p>
+            <div class="features">
+                <div class="feature"><i class="ri-login-box-line"></i><span>Easy Class Access</span></div>
+                <div class="feature"><i class="ri-shield-check-line"></i><span>Secure Enrollment</span></div>
+                <div class="feature"><i class="ri-team-line"></i><span>Connect with Classmates</span></div>
+                <div class="feature"><i class="ri-graduation-cap-line"></i><span>Start Learning</span></div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="login-card">
+                <div class="login-header">
+                    <img src="images/logo.png" alt="Logo">
+                    <h2>Join a Class</h2>
+                    <p>Enter the class code from your teacher</p>
+                </div>
+
+                <form id="joinClassForm">
+                    <div class="input-group">
+                        <label>Class Code</label>
+                        <div class="input-box">
+                            <i class="ri-key-2-line"></i>
+                            <input type="text" id="classCode" placeholder="Enter class code (e.g. abc123)" maxlength="7" required>
+                        </div>
+                        <small id="codeError"></small>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <span id="joinText">Join Class</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </form>
+
+                <div class="bottom-links">
+                    <p><a href="index.html"><i class="ri-arrow-left-line"></i> Back to Dashboard</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="joinclass.js"></script>
+</body>
+</html>

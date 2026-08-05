@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCE Classroom | Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .settings-section{background:var(--surface);border-radius:var(--radius);padding:24px;margin-bottom:20px;border:1px solid var(--border);}
+        .settings-section h3{font-family:'Google Sans',sans-serif;margin-bottom:16px;}
+        .setting-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f1f1;}
+        .setting-row:last-child{border:none;}
+        .setting-row label{font-size:14px;color:var(--ink);}
+        .toggle{width:44px;height:24px;background:#dadce0;border-radius:12px;position:relative;cursor:pointer;transition:.3s;}
+        .toggle.active{background:var(--green);}
+        .toggle::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.3s;}
+        .toggle.active::after{left:22px;}
+        .logout-btn{width:100%;padding:12px;background:var(--red);color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;margin-top:8px;}
+    </style>
+</head>
+<body>
+    <script src="dashboard-auth.js"></script>
+    
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="menuBtn"><i class="ri-menu-line"></i></button>
+            <div class="brand">
+                <svg class="brand-logo" viewBox="0 0 48 48" width="30" height="30">
+                    <path fill="#4CAF50" d="M24 4 4 16v16l20 12 20-12V16z" opacity="0.15"/>
+                    <path fill="#188038" d="M24 6 6 17v14l18 11 18-11V17z"/>
+                    <path fill="#ffffff" d="M24 13l11 6.5v9L24 35l-11-6.5v-9z" opacity="0.9"/>
+                    <text x="24" y="27" font-size="14" text-anchor="middle" fill="#188038" font-family="Google Sans, sans-serif" font-weight="700">C</text>
+                </svg>
+                <span class="brand-name">Classroom</span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="avatar" id="userAvatar">U</div>
+        </div>
+    </header>
+
+    <div class="app-body">
+        <nav class="sidebar" id="sidebar">
+            <a class="side-item" href="home.html"><i class="ri-home-4-line"></i><span>Home</span></a>
+            <a class="side-item" href="enrolled.html"><i class="ri-book-mark-line"></i><span>Enrolled</span></a>
+            <a class="side-item" href="active.html"><i class="ri-checkbox-circle-line"></i><span>Active</span></a>
+            <a class="side-item" href="calendar.html"><i class="ri-calendar-line"></i><span>Calendar</span></a>
+            <a class="side-item active" href="settings.html"><i class="ri-settings-3-line"></i><span>Settings</span></a>
+            <a class="side-item" href="profile.html"><i class="ri-user-line"></i><span>Profile</span></a>
+        </nav>
+        <main class="main">
+            <h2 style="font-family:'Google Sans',sans-serif;margin-bottom:20px;">Settings</h2>
+            
+            <div class="settings-section">
+                <h3>Appearance</h3>
+                <div class="setting-row">
+                    <label>Dark Mode</label>
+                    <div class="toggle" id="darkModeToggle" onclick="this.classList.toggle('active')"></div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Account</h3>
+                <div class="setting-row">
+                    <label>Change Password</label>
+                    <a href="forgotpassword.html" style="color:var(--green);text-decoration:none;">Reset</a>
+                </div>
+                <div class="setting-row">
+                    <label>Language</label>
+                    <select style="border:1px solid var(--border);border-radius:6px;padding:6px 12px;">
+                        <option>English</option>
+                        <option>Spanish</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Session</h3>
+                <button class="logout-btn" onclick="localStorage.removeItem('currentUser');window.location.href='login.html'">
+                    <i class="ri-logout-box-r-line"></i> Logout
+                </button>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

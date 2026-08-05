@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookpdf</title>
+    <link rel="stylesheet" href="Bookpdf.css">
+</head>
+<body>
+   <div id="nav">
+    <a href="../dhashbord/deshbord.html">
+    <img src="home.png" id="home">
+    </a>
+    <div class="dropdown">
+    <button class="dropbtn">Categories of Books ▼</button>
+
+    <div class="dropdown-content">
+        <a href="#" onclick="showBooks('c')">C</a>
+        <a href="#" onclick="showBooks('cpp')">C++</a>
+        <a href="#" onclick="showBooks('python')">Python</a>
+        <a href="#" onclick="showBooks('java')">Java</a>
+        <a href="#" onclick="showBooks('dbms')">DBMS</a>
+        <a href="#" onclick="showBooks('algorithm')">Algorithm</a>
+    </div>
+</div>
+    
+    <input type="text" placeholder="Search pdf Book" class="Searchbox">
+
+    <button class="Search">Search</button>
+    
+   </div>
+   
+   <div id="booklist">
+  
+
+   </div>
+    <script>
+    const BIN_ID = '6a620774f5f4af5e29b5c965';
+    const API_KEY = '$2a$10$Af/QO0MBhFiOGYEDJOVI..8rk.gf0n0ca9yTY8CCkKZt9EXdt0kIK';
+
+    let lastTimestamp = null;
+
+    async function fetchContent() {
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
+          headers: { 'X-Master-Key': API_KEY }
+        });
+        const result = await res.json();
+        const data = result.record;
+
+       
+        if (data.lastUpdated !== lastTimestamp) {
+          document.getElementById('page-title').textContent = data.title;
+          document.getElementById('page-body').textContent = data.body;
+          document.getElementById('last-updated').textContent = 
+            'Last updated: ' + new Date(data.lastUpdated).toLocaleString();
+          lastTimestamp = data.lastUpdated;
+        }
+      } catch (err) {
+        console.error('Fetch error:', err);
+      }
+    }
+
+    
+    fetchContent();
+    setInterval(fetchContent, 3000);
+  </script>
+    
+</body>
+</html>

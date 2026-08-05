@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCE Classroom — Admin Dashboard</title>
+    <link rel="stylesheet" href="ForadminDashbord.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<base target="_blank">
+</head>
+<body>
+
+    <!-- ===== TOP NAVIGATION BAR ===== -->
+    <nav id="nav">
+        <div class="nav-left">
+            <img src="menu.png" id="menu" alt="Menu" title="Toggle Sidebar">
+            <a href="ForadminDashbord.html" class="nav-brand">
+                <img src="logo.png" alt="SCE" class="nav-logo">
+                <span>SCE Admin</span>
+            </a>
+        </div>
+
+        <div class="nav-links">
+            <a href="ForadminDashbord.html" class="nav-link active">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="../Class room/index.html" class="nav-link">
+                <i class="fas fa-chalkboard"></i> Classroom
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-code"></i> Languages
+            </a>
+            <a href="../foradminbookpdf/Foradminbook.html" class="nav-link">
+                <i class="fas fa-book"></i> PDF Books
+            </a>
+            <a href="../Foradminvideo/Foradminvideo.html" class="nav-link">
+                <i class="fas fa-video"></i> Videos
+            </a>
+            <a href="../note/note.html" class="nav-link">
+                <i class="fas fa-sticky-note"></i> Notes
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search..." id="searchInput">
+            </div>
+            <div class="notification-bell">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+            </div>
+            <div class="profile-wrapper">
+                <input type="file" id="upload" accept="image/*" hidden>
+                <img src="profile.jpg" id="profile" alt="AdminProfile" title="Click to change photo">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-header">
+                        <img src="profile.jpg" alt="">
+                        <div>
+                            <p class="name">Admin User</p>
+                            <p class="role">Administrator</p>
+                        </div>
+                    </div>
+                    <a href="#"><i class="fas fa-user"></i> My Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="../Loginpage/Loginpage.html" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="main-container">
+
+        <aside id="nav2">
+            <div class="sidebar-top">
+                <div class="sidebar-item active" title="Dashboard">
+                    <img src="home.png" alt="Home">
+                    <span>Home</span>
+                </div>
+                <div class="sidebar-item" id="cal" title="Calendar">
+                    <img src="calendar.png" alt="Calendar">
+                    <span>Calendar</span>
+                </div>
+                <div class="sidebar-item" title="Messages">
+                    <img src="11998882.png" alt="Messages">
+                    <span>Chat</span>
+                </div>
+                <div class="sidebar-item" title="Counseling">
+                    <img src="online-counseling.png" alt="Counseling">
+                    <span>Support</span>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-item" id="sett" title="Settings">
+                    <img src="settings.png" alt="Settings">
+                    <span>Settings</span>
+                </div>
+            </div>
+
+          
+            <div id="calendar-box">
+                <div class="calendar-header">
+                    <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                    <span id="calendarMonth">July 2026</span>
+                    <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                  
+                </div>
+            </div>
+        </aside>
+
+     
+        <main id="content">
+
+            
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h1>Welcome back, Admin! 👋</h1>
+                    <p>Here's what's happening in your classroom today.</p>
+                </div>
+                <div class="welcome-date">
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+
+           
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3></h3>
+                        <p>Total Students</p>
+                    </div>
+                    <span class="stat-trend up"></span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-book-open"></i></div>
+                    <div class="stat-info">
+                        <h3></h3>
+                        <p>PDF Books</p>
+                    </div>
+                    <span class="stat-trend up"></span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-video"></i></div>
+                    <div class="stat-info">
+                        <h3></h3>
+                        <p>Videos</p>
+                    </div>
+                    <span class="stat-trend up"></span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-sticky-note"></i></div>
+                    <div class="stat-info">
+                        <h3></h3>
+                        <p>Notes</p>
+                    </div>
+                    <span class="stat-trend down"></span>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2><i class="fas fa-th-large"></i> Quick Access</h2>
+                <p>Manage your classroom resources</p>
+            </div>
+
+            
+            <div class="cards-grid">
+
+                <a href="../Class room/index.html" class="feature-card cardclass">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h3>Classroom</h3>
+                        <p>Join classes and manage study materials for all courses.</p>
+                        <span class="card-action">Enter <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="../foradminbookpdf/Foradminbook.html" class="feature-card cardbook">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fas fa-book"></i></div>
+                        <h3>PDF Books</h3>
+                        <p>Read, upload, and manage digital book collections.</p>
+                        <span class="card-action">Browse <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="../Foradminvideo/Foradminvideo.html" class="feature-card videos">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fas fa-play-circle"></i></div>
+                        <h3>Videos</h3>
+                        <p>Watch and organize educational video content.</p>
+                        <span class="card-action">Watch <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="../note/note.html" class="feature-card note">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fas fa-edit"></i></div>
+                        <h3>Notes</h3>
+                        <p>Find lecture notes, summaries, and shared documents.</p>
+                        <span class="card-action">Open <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <div class="feature-card cardlan">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fas fa-code"></i></div>
+                        <h3>Programming</h3>
+                        <p>C, C++, Python — Learn and practice coding skills.</p>
+                        <span class="card-action">Explore <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Add New Card -->
+                <div class="feature-card add-new" id="addNewCard">
+                    <div class="card-content center">
+                        <div class="add-icon"><img src="plus.png" alt="Add"></div>
+                        <h3>Add Resource</h3>
+                        <p>Create a new classroom resource</p>
+                    </div>
+                </div>
+
+            </div>
+
+            
+           
+
+    <div id="toastContainer"></div>
+
+    <script src="ForadminDashbord.js"></script>
+    <script>
+     const BIN_ID = '6a620774f5f4af5e29b5c965';
+    const API_KEY = '$2a$10$Af/QO0MBhFiOGYEDJOVI..8rk.gf0n0ca9yTY8CCkKZt9EXdt0kIK';
+
+    async function saveChanges() {
+      const data = {
+        title: document.getElementById('title').value,
+        body: document.getElementById('body').value,
+        lastUpdated: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': API_KEY
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          document.getElementById('status').textContent = '✅ Published!';
+          setTimeout(() => document.getElementById('status').textContent = '', 2000);
+        }
+      } catch (err) {
+        document.getElementById('status').textContent = '❌ Error: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

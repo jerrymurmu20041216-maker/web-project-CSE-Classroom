@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foradminbook</title>
+    <link rel="stylesheet" href="Foradminbook.css">
+</head>
+<body>
+   <div id="nav">
+    <img src="plus.png" id="home">
+    
+
+<div class="plusAD" id="popup">
+
+    <h3>Add New Book</h3>
+
+    <input type="text" id="bookName" placeholder="Book Name">
+
+    <select id="bookCategory">
+
+        <option value="">Select Category</option>
+        <option value="C">C</option>
+        <option value="C++">C++</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+        <option value="DBMS">DBMS</option>
+        <option value="Algorithm">Algorithm</option>
+
+    </select>
+
+
+    <input type="text" id="bookPDF" placeholder="PDF Link">
+
+
+    <button onclick="addBook()">
+        Add Book
+    </button>
+
+</div>
+    <div class="plusAD">
+
+    </div>
+    <div class="dropdown">
+    <button class="dropbtn">Categories of Books ▼</button>
+
+    <div class="dropdown-content">
+       <a href="#" onclick="showBooks('C')">C</a>
+<a href="#" onclick="showBooks('C++')">C++</a>
+<a href="#" onclick="showBooks('Python')">Python</a>
+<a href="#" onclick="showBooks('Java')">Java</a>
+<a href="#" onclick="showBooks('DBMS')">DBMS</a>
+<a href="#" onclick="showBooks('Algorithm')">Algorithm</a>
+    </div>
+</div>
+    
+    <input type="text" placeholder="Search pdf Book" class="Searchbox">
+
+    <button class="Search">Search</button>
+    
+   </div>
+   
+   
+   <div id="booklist">
+  
+
+   </div>
+   <script src="Foradminbook.js"></script>
+    
+    <script type="module" src="Foradminbook.js"></script>
+
+    <script>
+     const BIN_ID = '6a620774f5f4af5e29b5c965';
+    const API_KEY = '$2a$10$Af/QO0MBhFiOGYEDJOVI..8rk.gf0n0ca9yTY8CCkKZt9EXdt0kIK';
+
+    async function saveChanges() {
+      const data = {
+        title: document.getElementById('title').value,
+        body: document.getElementById('body').value,
+        lastUpdated: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': API_KEY
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          document.getElementById('status').textContent = '✅ Published!';
+          setTimeout(() => document.getElementById('status').textContent = '', 2000);
+        }
+      } catch (err) {
+        document.getElementById('status').textContent = '❌ Error: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

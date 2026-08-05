@@ -1,0 +1,108 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+#nav{
+    height:60px;
+    background-color:rgb(236, 226, 226);
+
+    display:flex;          /* Put everything in one row */
+    align-items:center;    /* Center vertically */
+    gap:20px;              /* Space between items */
+
+    padding:0 15px;
+}
+
+#home{
+    width:30px;
+}
+
+#categories{
+    text-decoration:none;
+    color:black;
+    font-size:18px;
+}
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    background:#4285f4;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    background:white;
+    min-width:200px;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    border-radius:8px;
+    overflow:hidden;
+    z-index:100;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:12px;
+    color:black;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#e8f0fe;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+.dropbtn{
+    background-color: rgb(73, 114, 103);
+}
+
+.Searchbox{
+    margin-left:auto;      /* Pushes search area to the right */
+
+    width:300px;
+    height:40px;
+    padding:0 15px;
+
+    border:2px solid gray;
+    border-radius:8px;
+
+    font-size:18px;
+    outline:none;
+}
+
+.Search{
+    width:80px;
+    height:40px;
+
+    border:none;
+    border-radius:8px;
+
+    background-color:blue;
+    color:white;
+    cursor:pointer;
+}
+
+#booklist{
+    width: auto;
+    height:100dvh;
+    background-color: rgb(239, 232, 232);
+    margin-top: 10PX;
+    margin-bottom: 10PX;
+    margin-left: 30PX;
+    margin-right: 30PX;
+    border-radius: 20PX;
+    box-shadow: 10px 10px 10px 10px gray;
+
+}

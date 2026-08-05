@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - SCE Classroom</title>
+
+    <link rel="stylesheet" href="singinpage.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create Account</h1>
+
+    <div class="profile">
+        <label for="fileInput" class="circle">
+            Upload Photo
+        </label>
+
+        <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <form id="signupForm">
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username"
+            required>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email Address"
+            required>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number (Optional)">
+
+        <select id="role" required>
+
+            <option value="">Select Role</option>
+
+            <option value="student">Student</option>
+
+            <option value="teacher">Teacher</option>
+
+        </select>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required>
+
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password"
+            required>
+
+        <button
+            type="submit"
+            class="signup-btn">
+
+            Create Account
+
+        </button>
+
+        <button
+            type="button"
+            class="google">
+
+            Continue with Google
+
+        </button>
+
+        <p>
+
+            Already have an account?
+
+            <a href="../Login page/Loginpage.html">
+
+                Sign In
+
+            </a>
+
+        </p>
+
+    </form>
+
+</div>
+
+<script src="singinpage.js"></script>
+
+</body>
+</html>

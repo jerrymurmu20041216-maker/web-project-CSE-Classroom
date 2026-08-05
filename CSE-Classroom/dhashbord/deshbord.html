@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="deshbord.css">
+<base target="_blank">
+</head>
+<body>
+    
+    <nav id="nav">
+        <button id="menu-btn" aria-label="Toggle menu">
+            <img src="menu.png" id="menu-icon" alt="Menu">
+        </button>
+
+        <a id="main" href="deshbord.html">Main</a>
+        <a id="Class" href="../Class room/index.html">Classroom</a>
+        <a id="larn" href="#">Learning Languages</a>
+        <a id="book" href="../Bookpdf/Bookpdf.html">PDF Books</a>
+        <a id="vid" href="../video/">Videos</a>
+        <a id="Note" href="../note/note.html">Notes</a>
+
+        <input type="file" id="upload" accept="image/*" hidden>
+        <img src="profile.jpg" id="profile" alt="Profile picture">
+    </nav>
+
+    <div class="main-container">
+  
+        <aside id="nav2">
+            <button class="sidebar-btn" id="home-btn" aria-label="Home">
+                <img src="home.png" id="home" alt="Home">
+            </button>
+            <button class="sidebar-btn" id="cal-btn" aria-label="Calendar">
+                <img src="calendar.png" id="cal" alt="Calendar">
+            </button>
+            <button class="sidebar-btn" id="sett-btn" aria-label="Settings">
+                <img src="settings.png" id="sett" alt="Settings">
+            </button>
+
+            
+            <div id="calendar-box">
+                <input type="date" id="real-calendar">
+            </div>
+        </aside>
+
+       
+        <main id="content">
+           
+            <a href="../Class room/Class room.html" class="card-link">
+                <div class="card cardclass">
+                    <h2>Classroom</h2>
+                    <p>Join classes and study materials.</p>
+                </div>
+            </a>
+
+            
+            <a href="../Bookpdf/Bookpdf.html" class="card-link">
+                <div class="card cardbook">
+                    <h2>PDF Books</h2>
+                    <p>Read and download books.</p>
+                </div>
+            </a>
+
+           
+            <a href="../video/video.html" class="card-link">
+                <div class="card videos">
+                    <h2>Videos</h2>
+                    <p>Watch educational videos.</p>
+                </div>
+            </a>
+
+           
+            <a href="../note/note.html" class="card-link">
+                <div class="card note">
+                    <h2>Notes</h2>
+                    <p>Find lecture notes and summaries.</p>
+                </div>
+            </a>
+
+            
+            <div class="card cardlan">
+                <h2>Learning Languages</h2>
+                <p>C, C++, Python</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="deshbord.js"></script>
+     <script>
+    const BIN_ID = '6a620774f5f4af5e29b5c965';
+    const API_KEY = '$2a$10$Af/QO0MBhFiOGYEDJOVI..8rk.gf0n0ca9yTY8CCkKZt9EXdt0kIK';
+
+    let lastTimestamp = null;
+
+    async function fetchContent() {
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
+          headers: { 'X-Master-Key': API_KEY }
+        });
+        const result = await res.json();
+        const data = result.record;
+
+       
+        if (data.lastUpdated !== lastTimestamp) {
+          document.getElementById('page-title').textContent = data.title;
+          document.getElementById('page-body').textContent = data.body;
+          document.getElementById('last-updated').textContent = 
+            'Last updated: ' + new Date(data.lastUpdated).toLocaleString();
+          lastTimestamp = data.lastUpdated;
+        }
+      } catch (err) {
+        console.error('Fetch error:', err);
+      }
+    }
+
+    
+    fetchContent();
+    setInterval(fetchContent, 3000);
+  </script>
+</body>
+</html>

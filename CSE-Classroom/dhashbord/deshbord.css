@@ -1,0 +1,349 @@
+/* ===== CSS RESET & BASE ===== */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    overflow-x: hidden;
+}
+
+/* ===== TOP NAVIGATION ===== */
+#nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 60px;
+    background-color: rgb(238, 238, 242);
+    border-radius: 3px;
+    padding: 0 15px;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+#menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+#menu-btn:hover {
+    background-color: #e8f0fe;
+}
+
+#menu-icon {
+    width: 30px;
+    height: auto;
+    transition: transform 0.2s;
+}
+
+#menu-btn:hover #menu-icon {
+    transform: scale(1.2);
+}
+
+#nav a {
+    font-size: 16px;
+    text-decoration: none;
+    color: #333;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+
+#nav a:hover {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+}
+
+#main {
+    font-weight: 600;
+}
+
+#profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-left: auto;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 2px solid transparent;
+}
+
+#profile:hover {
+    transform: scale(1.1);
+    border-color: #1a73e8;
+}
+
+
+.main-container {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+
+#nav2 {
+    width: 72px;
+    min-height: calc(100vh - 60px);
+    background: #ffffff;
+    border-right: 1px solid #dadce0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-top: 25px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sidebar-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 12px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.sidebar-btn:hover {
+    background-color: #e8f0fe;
+    transform: scale(1.15);
+}
+
+.sidebar-btn img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+#calendar-box {
+    display: none;
+    position: absolute;
+    left: 80px;
+    top: 80px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    z-index: 1000;
+    border: 1px solid #dadce0;
+}
+
+#calendar-box.visible {
+    display: block;
+}
+
+#real-calendar {
+    font-size: 16px;
+    padding: 8px 12px;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+#content {
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-left: 10px;
+    flex: 1;
+    align-content: flex-start;
+}
+
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card {
+    width: 280px;
+    height: 180px;
+    background-color: white;
+    border: 1px solid #dadce0;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 0;
+    border-radius: 15px;
+}
+
+.card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-size: 24px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.card p {
+    color: #ffffff;
+    font-size: 16px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+
+.cardclass {
+    background-image: url("class.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.cardbook {
+    background-image: url("images2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.cardlan {
+    background-image: url("language.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.note {
+    background-image: url("note.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.videos {
+    background-image: url("video.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+@media (max-width: 1024px) {
+    .card {
+        width: 240px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    #nav {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 5px;
+    }
+
+    #nav a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    #nav2 {
+        width: 60px;
+        gap: 15px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 300px;
+        height: 150px;
+    }
+
+    #content {
+        padding: 15px;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    #calendar-box {
+        left: 70px;
+        top: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    #nav a:not(#main) {
+        display: none;
+    }
+
+    #nav {
+        justify-content: space-between;
+    }
+
+    #nav2 {
+        width: 50px;
+        padding-top: 15px;
+        gap: 12px;
+    }
+
+    .sidebar-btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .card {
+        width: 100%;
+        height: 140px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+}

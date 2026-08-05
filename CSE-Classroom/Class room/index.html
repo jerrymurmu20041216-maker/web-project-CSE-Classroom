@@ -1,0 +1,1007 @@
+
+html_code = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Classroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #188038;
+    --primary-light: #e8f5e9;
+    --primary-hover: #137333;
+    --surface: #ffffff;
+    --background: #f8f9fa;
+    --border: #dadce0;
+    --text-primary: #3c4043;
+    --text-secondary: #5f6368;
+    --text-hint: #80868b;
+    --shadow-1: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+    --shadow-2: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+    --radius: 0.5rem;
+    --radius-lg: 0.75rem;
+    --sidebar-width: 280px;
+    --topbar-height: 64px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #bdc1c6; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9aa0a6; }
+
+  /* Topbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-height);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.25rem; z-index: 1000;
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: none;
+    background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .icon-btn:hover { background: rgba(60,64,67,0.08); }
+  .icon-btn svg { width: 22px; height: 22px; stroke: var(--text-secondary); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+  .brand-name { font-family: 'Google Sans', sans-serif; font-size: 1.35rem; font-weight: 500; color: var(--text-primary); letter-spacing: -0.2px; }
+  .brand-logo { flex-shrink: 0; }
+
+  .topbar-search {
+    position: relative; width: 100%; max-width: 600px; margin: 0 1rem;
+  }
+  .topbar-search input {
+    width: 100%; height: 44px; border-radius: 8px; border: 1px solid transparent;
+    background: #f1f3f4; padding: 0 16px 0 44px; font-size: 0.95rem;
+    transition: all 0.2s; outline: none; color: var(--text-primary);
+  }
+  .topbar-search input:hover { background: #e8eaed; }
+  .topbar-search input:focus { background: var(--surface); border-color: var(--border); box-shadow: 0 1px 6px rgba(32,33,36,0.1); }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; stroke: var(--text-hint); stroke-width: 2; fill: none;
+  }
+
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%; background: #1a73e8;
+    color: #fff; font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; flex-shrink: 0;
+  }
+  .avatar.small { width: 40px; height: 40px; font-size: 1rem; }
+
+  /* Layout */
+  .app-body { display: flex; padding-top: var(--topbar-height); min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-width); background: var(--surface); border-right: 1px solid var(--border);
+    padding: 0.5rem 0; position: fixed; top: var(--topbar-height); bottom: 0; left: 0;
+    overflow-y: auto; transition: transform 0.3s ease; z-index: 900;
+  }
+  .sidebar.hidden { transform: translateX(-100%); }
+  .side-item {
+    display: flex; align-items: center; gap: 1.25rem; padding: 0.85rem 1.5rem;
+    color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    border-radius: 0 24px 24px 0; margin-right: 0.5rem; transition: all 0.15s;
+  }
+  .side-item:hover { background: #f1f3f4; color: var(--text-primary); }
+  .side-item.active { background: #e8f0fe; color: #1967d2; }
+  .side-item svg { width: 22px; height: 22px; stroke-width: 1.8; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .side-item.active svg { stroke: #1967d2; }
+
+  /* Main Content */
+  .main {
+    flex: 1; margin-left: var(--sidebar-width); padding: 1.5rem 2rem; transition: margin-left 0.3s ease;
+  }
+  .main.full { margin-left: 0; }
+
+  /* Views */
+  .view { animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Classes Grid */
+  .classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .classes-grid.list {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .class-card {
+    background: var(--surface); border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--border); cursor: pointer; transition: box-shadow 0.2s, transform 0.2s;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .class-card:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+  .class-card-banner {
+    height: 100px; padding: 1rem; position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .class-card-banner h3 { color: #fff; font-family: 'Google Sans', sans-serif; font-size: 1.35rem; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+  .class-card-banner p { color: rgba(255,255,255,0.9); font-size: 0.8rem; margin-top: 2px; }
+  .class-card-body { padding: 1rem; flex: 1; min-height: 120px; }
+  .class-card-footer {
+    border-top: 1px solid var(--border); padding: 0.75rem 1rem; display: flex; justify-content: flex-end;
+  }
+  .class-card-footer svg { width: 20px; height: 20px; stroke: var(--text-hint); stroke-width: 2; fill: none; cursor: pointer; }
+  .class-card-footer svg:hover { stroke: var(--text-secondary); }
+
+  .empty-state {
+    text-align: center; padding: 4rem 2rem; color: var(--text-secondary);
+  }
+  .empty-state h2 { font-family: 'Google Sans', sans-serif; font-weight: 400; color: var(--text-primary); margin: 1rem 0 0.5rem; }
+  .empty-state p { max-width: 400px; margin: 0 auto; line-height: 1.6; }
+
+  /* Class View */
+  .class-banner {
+    height: 240px; border-radius: var(--radius-lg); position: relative;
+    display: flex; align-items: flex-end; padding: 1.5rem; margin-bottom: 0.5rem;
+  }
+  .class-banner-text { color: #fff; }
+  .class-banner-text h1 { font-family: 'Google Sans', sans-serif; font-size: 2rem; font-weight: 500; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+  .class-banner-text p { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
+  .class-menu-btn {
+    position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px;
+    border-radius: 50%; border: none; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px);
+    cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+  }
+  .class-menu-btn:hover { background: rgba(255,255,255,0.35); }
+  .class-menu-btn svg { width: 18px; height: 18px; fill: #fff; }
+
+  .class-tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; padding: 0 0.5rem; }
+  .tab-btn {
+    background: none; border: none; padding: 0.75rem 0.25rem; font-size: 0.9rem; font-weight: 500;
+    color: var(--text-secondary); cursor: pointer; position: relative; transition: color 0.2s;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active { color: var(--primary); }
+  .tab-btn.active::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--primary); border-radius: 3px 3px 0 0;
+  }
+  .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+  .tab-pane.active { display: block; }
+
+  /* Stream */
+  .stream-col { max-width: 700px; }
+  .class-code-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;
+  }
+  .class-code-card span { font-size: 0.85rem; color: var(--text-secondary); }
+  .class-code-card strong { font-family: 'Google Sans', sans-serif; font-size: 1.1rem; color: var(--primary); letter-spacing: 1px; }
+
+  .announce-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; cursor: pointer;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.1); transition: box-shadow 0.2s;
+  }
+  .announce-box:hover { box-shadow: var(--shadow-1); }
+  .announce-box input {
+    flex: 1; border: none; background: transparent; font-size: 0.95rem; color: var(--text-secondary); outline: none; cursor: pointer;
+  }
+
+  .announce-editor {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1rem; margin-bottom: 1rem; box-shadow: var(--shadow-1);
+  }
+  .announce-editor textarea {
+    width: 100%; min-height: 120px; border: none; resize: vertical; font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem; outline: none; color: var(--text-primary); line-height: 1.6;
+  }
+  .announce-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.75rem; }
+
+  .stream-feed { display: flex; flex-direction: column; gap: 1rem; }
+  .announcement {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1.25rem; box-shadow: 0 1px 2px rgba(60,64,67,0.05);
+  }
+  .announcement-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .announcement-meta { display: flex; flex-direction: column; }
+  .announcement-meta strong { font-size: 0.9rem; color: var(--text-primary); }
+  .announcement-meta span { font-size: 0.78rem; color: var(--text-hint); }
+  .announcement p { color: var(--text-secondary); line-height: 1.6; font-size: 0.92rem; }
+
+  /* Classwork */
+  .classwork-header { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+  .classwork-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .work-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; cursor: pointer; transition: box-shadow 0.2s;
+  }
+  .work-item:hover { box-shadow: var(--shadow-1); }
+  .work-icon {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .work-icon svg { width: 20px; height: 20px; stroke: var(--primary); stroke-width: 2; fill: none; }
+  .work-info { flex: 1; }
+  .work-info h4 { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); }
+  .work-info p { font-size: 0.8rem; color: var(--text-hint); margin-top: 2px; }
+  .work-points { font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
+
+  /* People */
+  .people-section { margin-bottom: 1.5rem; }
+  .people-section h3 { font-family: 'Google Sans', sans-serif; font-size: 1.1rem; font-weight: 500; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .people-section h3 span { color: var(--text-hint); font-size: 0.9rem; font-weight: 400; }
+  .people-row { display: flex; flex-direction: column; gap: 0.5rem; }
+  .person {
+    display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0.5rem; border-radius: var(--radius); transition: background 0.15s;
+  }
+  .person:hover { background: #f1f3f4; }
+  .person .avatar { background: #5f6368; }
+  .person-name { font-size: 0.9rem; color: var(--text-primary); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+  /* Buttons */
+  .btn-text {
+    background: none; border: none; color: var(--text-secondary); font-size: 0.85rem; font-weight: 500;
+    padding: 0.6rem 1rem; border-radius: 4px; cursor: pointer; transition: background 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .btn-text:hover { background: rgba(60,64,67,0.08); }
+  .btn-filled {
+    background: var(--primary); border: none; color: #fff; font-size: 0.85rem; font-weight: 500;
+    padding: 0.6rem 1.25rem; border-radius: 4px; cursor: pointer; transition: background 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .btn-filled:hover { background: var(--primary-hover); }
+  .btn-filled:disabled { background: #dadce0; color: #80868b; cursor: not-allowed; }
+
+  /* Dropdown */
+  .dropdown-menu {
+    position: absolute; top: 56px; right: 16px; background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow-2); border: 1px solid var(--border); min-width: 200px; padding: 0.5rem 0; z-index: 1100;
+  }
+  .dropdown-menu button {
+    width: 100%; text-align: left; background: none; border: none; padding: 0.75rem 1.25rem;
+    font-size: 0.9rem; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 1rem;
+  }
+  .dropdown-menu button:hover { background: #f1f3f4; }
+  .dropdown-menu button svg { width: 20px; height: 20px; stroke: var(--text-secondary); stroke-width: 2; fill: none; }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center;
+    z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--surface); border-radius: var(--radius-lg); width: 90%; max-width: 480px;
+    padding: 1.5rem; box-shadow: var(--shadow-2); transform: scale(0.95); transition: transform 0.2s;
+  }
+  .modal-overlay.active .modal { transform: scale(1); }
+  .modal h2 { font-family: 'Google Sans', sans-serif; font-size: 1.25rem; font-weight: 500; margin-bottom: 1rem; }
+  .modal-sub { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+  .modal input, .modal textarea {
+    width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 4px;
+    font-size: 0.95rem; margin-bottom: 0.75rem; outline: none; transition: border-color 0.2s; font-family: 'Roboto', sans-serif;
+  }
+  .modal input:focus, .modal textarea:focus { border-color: var(--primary); }
+  .modal textarea { min-height: 100px; resize: vertical; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: #323232; color: #fff; padding: 0.75rem 1.5rem; border-radius: 4px;
+    font-size: 0.9rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 3000;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 1rem; }
+    .topbar-search { display: none; }
+    .classes-grid { grid-template-columns: 1fr; }
+    .class-banner { height: 180px; }
+    .class-banner-text h1 { font-size: 1.5rem; }
+  }
+
+  /* Utility */
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="menuBtn" title="Main menu" aria-label="Main menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="brand" onclick="showHome()">
+        <svg class="brand-logo" viewBox="0 0 48 48" width="30" height="30">
+          <path fill="#4CAF50" d="M24 4 4 16v16l20 12 20-12V16z" opacity="0.15"/>
+          <path fill="#188038" d="M24 6 6 17v14l18 11 18-11V17z"/>
+          <path fill="#ffffff" d="M24 13l11 6.5v9L24 35l-11-6.5v-9z" opacity="0.9"/>
+          <text x="24" y="27" font-size="14" text-anchor="middle" fill="#188038" font-family="Google Sans, sans-serif" font-weight="700">C</text>
+        </svg>
+        <span class="brand-name">Classroom</span>
+      </div>
+    </div>
+
+    <div class="topbar-search">
+      <svg viewBox="0 0 24 24" class="search-icon"><path d="M21 21l-4.35-4.35m1.35-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <input type="text" id="searchInput" placeholder="Search for classes, people or anything..." />
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="addBtn" title="Add or join a class" aria-label="Add class">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn" id="viewToggleBtn" title="Toggle view" aria-label="Toggle view">
+        <svg viewBox="0 0 24 24" id="viewIcon"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+      </button>
+      <div class="avatar" id="userAvatar" title="Alex Rivera">AR</div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <nav class="sidebar" id="sidebar">
+      <a class="side-item active" href="#" data-view="home" onclick="showHome(); return false;">
+        <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1z"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="side-item" href="#" data-view="enrolled" onclick="filterEnrolled(); return false;">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Enrolled</span>
+      </a>
+      <a class="side-item" href="#" data-view="active" onclick="filterActive(); return false;">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/></svg>
+        <span>Active</span>
+      </a>
+      <a class="side-item" href="#" data-view="calendar" onclick="showToast('Calendar coming soon'); return false;">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span>Calendar</span>
+      </a>
+      <a class="side-item" href="#" data-view="settings" onclick="showToast('Settings coming soon'); return false;">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 01-4 0v-.09A1.7 1.7 0 009 19.36a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.64 15a1.7 1.7 0 00-1.55-1H3a2 2 0 010-4h.09A1.7 1.7 0 004.64 9a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 009 4.64a1.7 1.7 0 001-1.55V3a2 2 0 014 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.36 9a1.7 1.7 0 001.55 1H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+      <a class="side-item" href="#" data-view="profile" onclick="showToast('Profile coming soon'); return false;">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <main class="main" id="mainContent">
+      <section id="homeView" class="view">
+        <div class="classes-grid" id="classesGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <svg viewBox="0 0 200 140" width="180">
+            <rect x="20" y="30" width="160" height="90" rx="8" fill="#e8f0e9"/>
+            <rect x="40" y="50" width="120" height="10" rx="4" fill="#188038" opacity="0.4"/>
+            <rect x="40" y="70" width="80" height="10" rx="4" fill="#188038" opacity="0.25"/>
+            <circle cx="150" cy="95" r="10" fill="#fbbc04"/>
+          </svg>
+          <h2>Welcome to your Classroom</h2>
+          <p>Join a class with a code from your teacher, or create one of your own to get started.</p>
+        </div>
+      </section>
+
+      <section id="classView" class="view" hidden>
+        <div class="class-banner" id="classBanner">
+          <div class="class-banner-text">
+            <h1 id="classTitle">Class name</h1>
+            <p id="classSection">Section</p>
+          </div>
+          <button class="class-menu-btn" id="classMenuBtn" title="Class options">
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+          </button>
+        </div>
+
+        <div class="class-tabs">
+          <button class="tab-btn active" data-tab="stream">Stream</button>
+          <button class="tab-btn" data-tab="classwork">Classwork</button>
+          <button class="tab-btn" data-tab="people">People</button>
+        </div>
+
+        <div class="class-tab-content">
+          <div id="streamTab" class="tab-pane active">
+            <div class="stream-col">
+              <div class="class-code-card">
+                <span>Class code</span>
+                <strong id="classCodeDisplay">abc123</strong>
+              </div>
+
+              <div class="announce-box" id="announceBox">
+                <div class="avatar small">AR</div>
+                <input type="text" id="announceInput" placeholder="Share something with your class..." readonly />
+              </div>
+
+              <div class="announce-editor" id="announceEditor" hidden>
+                <textarea id="announceTextarea" placeholder="Announce something to your class"></textarea>
+                <div class="announce-actions">
+                  <button class="btn-text" id="announceCancel">Cancel</button>
+                  <button class="btn-filled" id="announcePost">Post</button>
+                </div>
+              </div>
+
+              <div class="stream-feed" id="streamFeed"></div>
+            </div>
+          </div>
+
+          <div id="classworkTab" class="tab-pane">
+            <div class="classwork-header">
+              <button class="btn-filled" id="createWorkBtn">+ Create</button>
+            </div>
+            <div class="classwork-list" id="classworkList"></div>
+          </div>
+
+          <div id="peopleTab" class="tab-pane">
+            <div class="people-section">
+              <h3>Teachers</h3>
+              <div class="people-row" id="teacherRow"></div>
+            </div>
+            <hr />
+            <div class="people-section">
+              <h3>Classmates <span id="studentCount"></span></h3>
+              <div class="people-row" id="studentRow"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="dropdown-menu" id="addMenu" hidden>
+    <button data-action="join">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Join class
+    </button>
+    <button data-action="create">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Create class
+    </button>
+  </div>
+
+  <div class="modal-overlay" id="joinOverlay" hidden>
+    <div class="modal">
+      <h2>Join class</h2>
+      <p class="modal-sub">Ask your teacher for the class code, then enter it here.</p>
+      <input type="text" id="joinCodeInput" placeholder="Class code" maxlength="7" />
+      <div class="modal-actions">
+        <button class="btn-text" data-close="joinOverlay">Cancel</button>
+        <button class="btn-filled" id="joinConfirmBtn">Join</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="createOverlay" hidden>
+    <div class="modal">
+      <h2>Create class</h2>
+      <input type="text" id="createNameInput" placeholder="Class name (required)" />
+      <input type="text" id="createSectionInput" placeholder="Section" />
+      <input type="text" id="createSubjectInput" placeholder="Subject" />
+      <input type="text" id="createRoomInput" placeholder="Room" />
+      <div class="modal-actions">
+        <button class="btn-text" data-close="createOverlay">Cancel</button>
+        <button class="btn-filled" id="createConfirmBtn">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="workOverlay" hidden>
+    <div class="modal">
+      <h2>Create assignment</h2>
+      <input type="text" id="workTitleInput" placeholder="Title" />
+      <textarea id="workDescInput" placeholder="Instructions (optional)"></textarea>
+      <input type="text" id="workPointsInput" placeholder="Points (e.g. 100)" />
+      <div class="modal-actions">
+        <button class="btn-text" data-close="workOverlay">Cancel</button>
+        <button class="btn-filled" id="workConfirmBtn">Assign</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA & STATE =====================
+const COLORS = ['#1967d2','#188038','#c5221f','#e37400','#b42318','#7b1fa2','#00796b','#5f6368'];
+const USER = { name: 'Alex Rivera', initials: 'AR', email: 'alex.rivera@school.edu' };
+
+function generateCode() {
+  return Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+function getClasses() {
+  const data = localStorage.getItem('classroom_classes');
+  return data ? JSON.parse(data) : [];
+}
+
+function saveClasses(classes) {
+  localStorage.setItem('classroom_classes', JSON.stringify(classes));
+}
+
+function getCurrentClassId() {
+  return sessionStorage.getItem('current_class_id');
+}
+
+function setCurrentClassId(id) {
+  if (id) sessionStorage.setItem('current_class_id', id);
+  else sessionStorage.removeItem('current_class_id');
+}
+
+let isGridView = true;
+let currentFilter = 'all';
+
+// ===================== DEMO DATA =====================
+function seedData() {
+  if (getClasses().length > 0) return;
+  const demo = [
+    {
+      id: 'cls_' + Date.now(),
+      name: 'Advanced Mathematics', section: 'Grade 11 - Section A', subject: 'Mathematics', room: 'Room 301',
+      code: 'MATH11A', color: COLORS[0], role: 'student',
+      teacher: { name: 'Ms. Sarah Johnson', initials: 'SJ' },
+      students: [
+        { name: 'Alex Rivera', initials: 'AR' },
+        { name: 'Jordan Lee', initials: 'JL' },
+        { name: 'Morgan Smith', initials: 'MS' },
+        { name: 'Taylor Brown', initials: 'TB' }
+      ],
+      announcements: [
+        { id: 1, author: 'Ms. Sarah Johnson', initials: 'SJ', text: 'Welcome to Advanced Mathematics! Please review the syllabus before our first class.', date: '2 days ago' },
+        { id: 2, author: 'Ms. Sarah Johnson', initials: 'SJ', text: 'Homework for Chapter 3 is due this Friday. Submit via the Classwork tab.', date: '1 day ago' }
+      ],
+      assignments: [
+        { id: 1, title: 'Chapter 3 Problem Set', desc: 'Complete problems 1-20 on page 145', points: '100', due: 'Aug 7' }
+      ]
+    },
+    {
+      id: 'cls_' + (Date.now()+1),
+      name: 'World History', section: 'Grade 10 - Section B', subject: 'History', room: 'Room 205',
+      code: 'HIST10B', color: COLORS[1], role: 'student',
+      teacher: { name: 'Mr. David Chen', initials: 'DC' },
+      students: [
+        { name: 'Alex Rivera', initials: 'AR' },
+        { name: 'Casey Wilson', initials: 'CW' }
+      ],
+      announcements: [
+        { id: 1, author: 'Mr. David Chen', initials: 'DC', text: 'Next week we will begin our unit on Ancient Rome. Please bring your textbooks.', date: '3 days ago' }
+      ],
+      assignments: []
+    },
+    {
+      id: 'cls_' + (Date.now()+2),
+      name: 'Physics Lab', section: 'Grade 12', subject: 'Physics', room: 'Lab 4',
+      code: 'PHYS12', color: COLORS[2], role: 'teacher',
+      teacher: { name: 'Alex Rivera', initials: 'AR' },
+      students: [
+        { name: 'Sam Park', initials: 'SP' },
+        { name: 'Riley Jones', initials: 'RJ' },
+        { name: 'Quinn Davis', initials: 'QD' }
+      ],
+      announcements: [
+        { id: 1, author: 'Alex Rivera', initials: 'AR', text: 'Lab safety guidelines have been updated. Please review them before next session.', date: '5 hours ago' }
+      ],
+      assignments: [
+        { id: 1, title: 'Pendulum Experiment Report', desc: 'Write up your findings from today\'s lab', points: '50', due: 'Aug 10' }
+      ]
+    }
+  ];
+  saveClasses(demo);
+}
+
+// ===================== UI HELPERS =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('active'));
+}
+
+function closeModal(id) {
+  const el = document.getElementById(id);
+  el.classList.remove('active');
+  setTimeout(() => { el.hidden = true; el.querySelectorAll('input, textarea').forEach(i => i.value = ''); }, 200);
+}
+
+// ===================== RENDERING =====================
+function renderClasses() {
+  const grid = document.getElementById('classesGrid');
+  const empty = document.getElementById('emptyState');
+  let classes = getClasses();
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+  if (query) {
+    classes = classes.filter(c => 
+      c.name.toLowerCase().includes(query) || 
+      c.section.toLowerCase().includes(query) ||
+      c.subject.toLowerCase().includes(query)
+    );
+  }
+
+  if (currentFilter === 'enrolled') classes = classes.filter(c => c.role === 'student');
+  if (currentFilter === 'active') classes = classes.filter(c => c.announcements && c.announcements.length > 0);
+
+  grid.innerHTML = '';
+  if (classes.length === 0) {
+    grid.hidden = true; empty.hidden = false;
+    return;
+  }
+  grid.hidden = false; empty.hidden = true;
+
+  classes.forEach(cls => {
+    const card = document.createElement('div');
+    card.className = 'class-card';
+    card.onclick = () => openClass(cls.id);
+    card.innerHTML = `
+      <div class="class-card-banner" style="background: linear-gradient(135deg, ${cls.color} 0%, ${adjustColor(cls.color, -20)} 100%);">
+        <h3>${escapeHtml(cls.name)}</h3>
+        <p>${escapeHtml(cls.section)}${cls.room ? ' &bull; ' + escapeHtml(cls.room) : ''}</p>
+      </div>
+      <div class="class-card-body"></div>
+      <div class="class-card-footer">
+        <svg viewBox="0 0 24 24" onclick="event.stopPropagation(); openClass('${cls.id}')">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function adjustColor(hex, amt) {
+  let usePound = false;
+  if (hex[0] == "#") { hex = hex.slice(1); usePound = true; }
+  let num = parseInt(hex, 16);
+  let r = (num >> 16) + amt;
+  if (r > 255) r = 255; else if (r < 0) r = 0;
+  let b = ((num >> 8) & 0x00FF) + amt;
+  if (b > 255) b = 255; else if (b < 0) b = 0;
+  let g = (num & 0x0000FF) + amt;
+  if (g > 255) g = 255; else if (g < 0) g = 0;
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16).padStart(6,'0');
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div'); div.textContent = text; return div.innerHTML;
+}
+
+function openClass(id) {
+  const classes = getClasses();
+  const cls = classes.find(c => c.id === id);
+  if (!cls) return;
+  setCurrentClassId(id);
+
+  document.getElementById('homeView').hidden = true;
+  document.getElementById('classView').hidden = false;
+
+  document.getElementById('classTitle').textContent = cls.name;
+  document.getElementById('classSection').textContent = cls.section + (cls.room ? ' | ' + cls.room : '');
+  document.getElementById('classCodeDisplay').textContent = cls.code;
+  document.getElementById('classBanner').style.background = `linear-gradient(135deg, ${cls.color} 0%, ${adjustColor(cls.color, -30)} 100%)`;
+
+  // Reset tabs
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-tab="stream"]').classList.add('active');
+  document.getElementById('streamTab').classList.add('active');
+
+  renderStream(cls);
+  renderClasswork(cls);
+  renderPeople(cls);
+}
+
+function showHome() {
+  setCurrentClassId(null);
+  document.getElementById('classView').hidden = true;
+  document.getElementById('homeView').hidden = false;
+  currentFilter = 'all';
+  document.querySelectorAll('.side-item').forEach(s => s.classList.remove('active'));
+  document.querySelector('[data-view="home"]').classList.add('active');
+  renderClasses();
+}
+
+function renderStream(cls) {
+  const feed = document.getElementById('streamFeed');
+  feed.innerHTML = '';
+  if (!cls.announcements || cls.announcements.length === 0) {
+    feed.innerHTML = '<p style="color:#80868b;text-align:center;padding:2rem;">No announcements yet.</p>';
+    return;
+  }
+  cls.announcements.slice().reverse().forEach(a => {
+    const el = document.createElement('div');
+    el.className = 'announcement';
+    el.innerHTML = `
+      <div class="announcement-header">
+        <div class="avatar" style="background:${stringToColor(a.author)}">${a.initials}</div>
+        <div class="announcement-meta">
+          <strong>${escapeHtml(a.author)}</strong>
+          <span>${escapeHtml(a.date)}</span>
+        </div>
+      </div>
+      <p>${escapeHtml(a.text).replace(/\\n/g, '<br>')}</p>
+    `;
+    feed.appendChild(el);
+  });
+}
+
+function renderClasswork(cls) {
+  const list = document.getElementById('classworkList');
+  list.innerHTML = '';
+  if (!cls.assignments || cls.assignments.length === 0) {
+    list.innerHTML = '<p style="color:#80868b;text-align:center;padding:2rem;">No assignments yet.</p>';
+    return;
+  }
+  cls.assignments.slice().reverse().forEach(a => {
+    const el = document.createElement('div');
+    el.className = 'work-item';
+    el.innerHTML = `
+      <div class="work-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="work-info">
+        <h4>${escapeHtml(a.title)}</h4>
+        <p>${a.due ? 'Due ' + escapeHtml(a.due) : 'No due date'}${a.desc ? ' &bull; ' + escapeHtml(a.desc) : ''}</p>
+      </div>
+      <div class="work-points">${escapeHtml(a.points || '0')} pts</div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function renderPeople(cls) {
+  const tRow = document.getElementById('teacherRow');
+  const sRow = document.getElementById('studentRow');
+  const sCount = document.getElementById('studentCount');
+
+  tRow.innerHTML = '';
+  sRow.innerHTML = '';
+
+  const t = cls.teacher || { name: 'Teacher', initials: 'T' };
+  const tEl = document.createElement('div');
+  tEl.className = 'person';
+  tEl.innerHTML = `<div class="avatar" style="background:${stringToColor(t.name)}">${t.initials}</div><span class="person-name">${escapeHtml(t.name)}</span>`;
+  tRow.appendChild(tEl);
+
+  sCount.textContent = '(' + (cls.students ? cls.students.length : 0) + ')';
+  if (cls.students) {
+    cls.students.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'person';
+      el.innerHTML = `<div class="avatar">${s.initials}</div><span class="person-name">${escapeHtml(s.name)}</span>`;
+      sRow.appendChild(el);
+    });
+  }
+}
+
+function stringToColor(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  const c = (hash & 0x00FFFFFF).toString(16).toUpperCase().padStart(6, '0');
+  return '#' + c;
+}
+
+// ===================== ACTIONS =====================
+function createClass() {
+  const name = document.getElementById('createNameInput').value.trim();
+  if (!name) { showToast('Class name is required'); return; }
+  const section = document.getElementById('createSectionInput').value.trim();
+  const subject = document.getElementById('createSubjectInput').value.trim();
+  const room = document.getElementById('createRoomInput').value.trim();
+
+  const cls = {
+    id: 'cls_' + Date.now(),
+    name, section, subject, room,
+    code: generateCode(),
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    role: 'teacher',
+    teacher: { name: USER.name, initials: USER.initials },
+    students: [],
+    announcements: [],
+    assignments: []
+  };
+  const classes = getClasses();
+  classes.push(cls);
+  saveClasses(classes);
+  closeModal('createOverlay');
+  showToast('Class created successfully');
+  renderClasses();
+}
+
+function joinClass() {
+  const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+  if (!code) { showToast('Please enter a class code'); return; }
+  const classes = getClasses();
+  const cls = classes.find(c => c.code === code);
+  if (!cls) { showToast('No class found with that code'); return; }
+  if (cls.students.find(s => s.name === USER.name)) { showToast('You are already in this class'); return; }
+  if (cls.role === 'teacher') { showToast('You cannot join your own class'); return; }
+
+  cls.students.push({ name: USER.name, initials: USER.initials });
+  saveClasses(classes);
+  closeModal('joinOverlay');
+  showToast('Joined ' + cls.name);
+  renderClasses();
+}
+
+function postAnnouncement() {
+  const text = document.getElementById('announceTextarea').value.trim();
+  if (!text) return;
+  const classes = getClasses();
+  const id = getCurrentClassId();
+  const cls = classes.find(c => c.id === id);
+  if (!cls) return;
+
+  cls.announcements.push({
+    id: Date.now(),
+    author: USER.name,
+    initials: USER.initials,
+    text: text,
+    date: 'Just now'
+  });
+  saveClasses(classes);
+  document.getElementById('announceTextarea').value = '';
+  document.getElementById('announceEditor').hidden = true;
+  document.getElementById('announceBox').hidden = false;
+  renderStream(cls);
+  showToast('Announcement posted');
+}
+
+function createAssignment() {
+  const title = document.getElementById('workTitleInput').value.trim();
+  if (!title) { showToast('Title is required'); return; }
+  const desc = document.getElementById('workDescInput').value.trim();
+  const points = document.getElementById('workPointsInput').value.trim() || '100';
+
+  const classes = getClasses();
+  const id = getCurrentClassId();
+  const cls = classes.find(c => c.id === id);
+  if (!cls) return;
+
+  cls.assignments.push({
+    id: Date.now(),
+    title, desc, points,
+    due: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  });
+  saveClasses(classes);
+  closeModal('workOverlay');
+  renderClasswork(cls);
+  showToast('Assignment created');
+}
+
+// ===================== EVENT LISTENERS =====================
+document.addEventListener('DOMContentLoaded', () => {
+  seedData();
+  renderClasses();
+
+  // Menu toggle
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    if (window.innerWidth <= 768) {
+      document.getElementById('sidebar').classList.toggle('open');
+    } else {
+      document.getElementById('sidebar').classList.toggle('hidden');
+      document.getElementById('mainContent').classList.toggle('full');
+    }
+  });
+
+  // Add menu
+  const addBtn = document.getElementById('addBtn');
+  const addMenu = document.getElementById('addMenu');
+  addBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    addMenu.hidden = !addMenu.hidden;
+  });
+  document.addEventListener('click', () => addMenu.hidden = true);
+  addMenu.addEventListener('click', (e) => e.stopPropagation());
+
+  addMenu.querySelector('[data-action="join"]').addEventListener('click', () => { addMenu.hidden = true; openModal('joinOverlay'); });
+  addMenu.querySelector('[data-action="create"]').addEventListener('click', () => { addMenu.hidden = true; openModal('createOverlay'); });
+
+  // View toggle
+  document.getElementById('viewToggleBtn').addEventListener('click', () => {
+    isGridView = !isGridView;
+    const grid = document.getElementById('classesGrid');
+    const icon = document.getElementById('viewIcon');
+    if (isGridView) {
+      grid.classList.remove('list');
+      icon.innerHTML = '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>';
+    } else {
+      grid.classList.add('list');
+      icon.innerHTML = '<path d="M3 6h18M3 12h18M3 18h18"/>';
+    }
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', renderClasses);
+
+  // Modals close
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(overlay.id); });
+  });
+
+  // Create / Join / Work
+  document.getElementById('createConfirmBtn').addEventListener('click', createClass);
+  document.getElementById('joinConfirmBtn').addEventListener('click', joinClass);
+  document.getElementById('workConfirmBtn').addEventListener('click', createAssignment);
+
+  // Announcements
+  document.getElementById('announceBox').addEventListener('click', () => {
+    document.getElementById('announceBox').hidden = true;
+    document.getElementById('announceEditor').hidden = false;
+    document.getElementById('announceTextarea').focus();
+  });
+  document.getElementById('announceCancel').addEventListener('click', () => {
+    document.getElementById('announceEditor').hidden = true;
+    document.getElementById('announceBox').hidden = false;
+    document.getElementById('announceTextarea').value = '';
+  });
+  document.getElementById('announcePost').addEventListener('click', postAnnouncement);
+
+  // Create work
+  document.getElementById('createWorkBtn').addEventListener('click', () => openModal('workOverlay'));
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab + 'Tab').classList.add('active');
+    });
+  });
+
+  // Sidebar active state
+  document.querySelectorAll('.side-item').forEach(item => {
+    item.addEventListener('click', function() {
+      document.querySelectorAll('.side-item').forEach(s => s.classList.remove('active'));
+      this.classList.add('active');
+      if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+
+  // Enter key in modals
+  document.getElementById('joinCodeInput').addEventListener('keypress', e => { if (e.key === 'Enter') joinClass(); });
+  document.getElementById('createNameInput').addEventListener('keypress', e => { if (e.key === 'Enter') createClass(); });
+  document.getElementById('workTitleInput').addEventListener('keypress', e => { if (e.key === 'Enter') createAssignment(); });
+});
+
+function filterEnrolled() {
+  currentFilter = 'enrolled';
+  showHome();
+  showToast('Showing enrolled classes');
+}
+
+function filterActive() {
+  currentFilter = 'active';
+  showHome();
+  showToast('Showing active classes');
+}
+</script>
+</body>
+</html>'''
+
+# Save to output
+with open('/mnt/agents/output/classroom.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("File saved successfully!")
+print(f"Total lines: {len(html_code.splitlines())}")
+print(f"Total characters: {len(html_code):,}")

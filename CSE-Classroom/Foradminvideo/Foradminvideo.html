@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Video Library</title>
+    <link rel="stylesheet" href="Foradminvideo.css">
+</head>
+
+<body>
+
+    <div id="nav">
+
+        <!-- Add Video Icon -->
+        <img src="plus.png" id="home">
+
+        <!-- Upload Video Popup -->
+        <div class="plusAD" id="popup">
+
+            <h3>Add New Video</h3>
+
+            <input type="text" id="videoTitle" placeholder="Video Title">
+
+            <select id="videoCategory">
+                <option value="">Select Category</option>
+                <option value="C">C</option>
+                <option value="C++">C++</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="DBMS">DBMS</option>
+                <option value="Algorithm">Algorithm</option>
+            </select>
+
+            <input type="text" id="videoLink" placeholder="YouTube Video Link">
+
+            <input type="text" id="thumbnailLink" placeholder="Thumbnail Image Link">
+
+            <button onclick="addVideo()">
+                Upload Video
+            </button>
+
+        </div>
+
+        <!-- Category Dropdown -->
+        <div class="dropdown">
+            <button class="dropbtn">Video Categories ▼</button>
+
+            <div class="dropdown-content">
+                <a href="#" onclick="showVideos('C')">C</a>
+                <a href="#" onclick="showVideos('C++')">C++</a>
+                <a href="#" onclick="showVideos('Python')">Python</a>
+                <a href="#" onclick="showVideos('Java')">Java</a>
+                <a href="#" onclick="showVideos('DBMS')">DBMS</a>
+                <a href="#" onclick="showVideos('Algorithm')">Algorithm</a>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <input
+            type="text"
+            id="searchVideo"
+            placeholder="Search Video"
+            class="Searchbox"
+        >
+
+        <button class="Search" onclick="searchVideo()">
+            Search
+        </button>
+
+    </div>
+
+    <!-- Video List -->
+    <div id="videolist">
+
+        <!-- Videos will appear here -->
+
+    </div>
+
+    <script src="Foradminvideo.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCE Classroom | Create Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="createclass.css">
+<base target="_blank">
+</head>
+<body>
+
+    <div class="bg-circle bg1"></div>
+    <div class="bg-circle bg2"></div>
+    <div class="bg-circle bg3"></div>
+
+    <div class="container">
+
+      
+      <div class="left-panel">
+            <div class="logo">
+                <img src="images/logo.png" alt="SCE Classroom Logo">
+                <h1>SCE Classroom</h1>
+            </div>
+            <h2>Create.<br>Teach.<br>Inspire.</h2>
+            <p>
+                Set up your virtual classroom in seconds. Add students, post assignments, and manage everything in one place.
+            </p>
+            <div class="features">
+                <div class="feature">
+                    <i class="ri-team-line"></i>
+                    <span>Add Students Easily</span>
+                </div>
+                <div class="feature">
+                    <i class="ri-file-list-3-line"></i>
+                    <span>Post Assignments</span>
+                </div>
+                <div class="feature">
+                    <i class="ri-video-line"></i>
+                    <span>Share Video Lessons</span>
+                </div>
+                <div class="feature">
+                    <i class="ri-bar-chart-line"></i>
+                    <span>Track Progress</span>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="right-panel">
+            <div class="login-card">
+                <div class="login-header">
+                    <img src="images/logo.png" alt="Logo">
+                    <h2>Create a Class</h2>
+                    <p>Set up your new classroom</p>
+                </div>
+
+                <form id="createClassForm">
+
+                    
+                    <div class="input-group">
+                        <label>Class Name *</label>
+                        <div class="input-box">
+                            <i class="ri-book-line"></i>
+                            <input type="text" id="className" placeholder="e.g. AP Biology" required>
+                        </div>
+                        <small id="nameError"></small>
+                    </div>
+
+                   
+                    <div class="input-group">
+                        <label>Section</label>
+                        <div class="input-box">
+                            <i class="ri-hashtag"></i>
+                            <input type="text" id="section" placeholder="e.g. Period 3">
+                        </div>
+                    </div>
+
+                    
+                    <div class="input-group">
+                        <label>Subject</label>
+                        <div class="input-box">
+                            <i class="ri-flask-line"></i>
+                            <input type="text" id="subject" placeholder="e.g. Science">
+                        </div>
+                    </div>
+
+                   
+                    <div class="input-group">
+                        <label>Room</label>
+                        <div class="input-box">
+                            <i class="ri-map-pin-line"></i>
+                            <input type="text" id="room" placeholder="e.g. Room 214">
+                        </div>
+                    </div>
+
+                 
+                    <button type="submit" class="login-btn">
+                        <span id="createText">Create Class</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+
+                </form>
+
+               
+                <div class="bottom-links">
+                    <p>
+                        <a href="dashboard.html">
+                            <i class="ri-arrow-left-line"></i> Back to Dashboard
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="createclass.js"></script>
+
+</body>
+</html>
